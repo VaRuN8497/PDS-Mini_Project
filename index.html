@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GeoTrace – Address Finder</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container"
+     data-lat="{{ lat }}"
+     data-lon="{{ lon }}">
+
+    <h1>GeoTrace</h1>
+    <p>Enter State, Area and Address</p>
+
+    <form method="POST">
+        <input type="text" name="state" placeholder="State (e.g. Karnataka)" required>
+        <input type="text" name="area" placeholder="Area / City (e.g. Bengaluru)" required>
+        <input type="text" name="address" placeholder="Address (e.g. MG Road)" required>
+
+        <button type="submit">Locate</button>
+    </form>
+
+    <div id="map"></div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    const container = document.querySelector(".container");
+    const latValue = container.dataset.lat;
+    const lonValue = container.dataset.lon;
+
+    // Default map
+    const map = L.map("map").setView([20.5937, 78.9629], 5);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "© OpenStreetMap contributors"
+    }).addTo(map);
+
+    // If address found
+    if (latValue && lonValue) {
+        const lat = parseFloat(latValue);
+        const lon = parseFloat(lonValue);
+
+        map.setView([lat, lon], 14);
+
+        L.marker([lat, lon])
+            .addTo(map)
+            .bindPopup("Exact Address Location")
+            .openPopup();
+    }
+</script>
+
+</body>
+</html>
